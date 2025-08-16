@@ -10,6 +10,9 @@ A Python tool that analyzes your stock portfolio by fetching real-time prices an
 - **Excel Integration**: Reads from and writes to Excel files for easy data management
 - **Error Handling**: Robust handling of missing data and invalid ticker symbols
 
+## Note
+- Market data refresh every 1-2min on market hours and 15-20min after market hours
+
 ## Requirements
 
 - Python 3.7+
@@ -41,7 +44,7 @@ Create an Excel file named `portfolio.xlsx` with the following required columns:
 ### 2. Run the Analysis
 
 \`\`\`bash
-python get-prices.py
+python main.py
 \`\`\`
 
 ### 3. View Results
@@ -66,14 +69,16 @@ The generated file includes all your original data plus:
 ### Input (`portfolio.xlsx`):
 | US Market Stock | Target Value | Investment value | Quantity |
 |-----------------|--------------|------------------|----------|
-| AAPL | 150.00 | 120.00 | 10 |
-| GOOGL | 2800.00 | 2500.00 | 5 |
+| AAPL | 150.00 | 120.00 | 5 |
+| MSFT | 2800.00 | 2500.00 | 15 |
+| TSLA | 2000.00 | 800.00 | 10 |
 
 ### Output (`portfolio_calculated.xlsx`):
 | US Market Stock | Target Value | Investment value | Quantity | Current Price | Profit/Loss % | Gap to Target % | Status | Current Value | P/L Amount |
 |-----------------|--------------|------------------|----------|---------------|---------------|-----------------|---------|---------------|------------|
-| AAPL | 150.00 | 120.00 | 10 | 145.50 | 21.25 | 3.09 | Below Target | 1455.00 | 255.00 |
-| GOOGL | 2800.00 | 2500.00 | 5 | 2750.00 | 10.00 | 1.82 | Below Target | 13750.00 | 1250.00 |
+| AAPL | 150.00 | 120.00 | 5 | 145.50 | 21.25 | 3.09 | Below Target | 1455.00 | 255.00 |
+| MSFT | 2800.00 | 2500.00 | 15 | 2750.00 | 10.00 | 1.82 | Below Target | 13750.00 | 1250.00 |
+| TSLA | 2000.00 | 800.00 | 10 | 2001.00 | 5.00 | 2.82 | Below Target | 11750.00 | 1050.00 |
 
 ## Error Handling
 
